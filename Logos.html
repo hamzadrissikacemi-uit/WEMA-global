@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Propositions de logos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: #f2f8f9;
+        color: #0D2443;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button { font: inherit; cursor: pointer; min-height: 2.5rem; }
+      .wrap { max-width: 1120px; margin: 0 auto; padding: 28px 20px 120px; }
+
+      /* ---------- Intro ---------- */
+      .intro h1 {
+        font-family: "Sora", sans-serif; font-weight: 800;
+        font-size: clamp(1.7rem, 4.5vw, 2.5rem); line-height: 1.12;
+        margin: 0 0 12px; letter-spacing: -0.01em;
+      }
+      .intro p { margin: 0 0 8px; font-size: 1.02rem; line-height: 1.6; color: #33506e; max-width: 46rem; }
+      .intro p strong { color: #0D2443; }
+
+      /* ---------- Controls ---------- */
+      .controls {
+        display: flex; flex-wrap: wrap; gap: 12px; align-items: center;
+        margin: 22px 0 26px;
+      }
+      .seg { display: inline-flex; background: #D7EFF1; border-radius: 999px; padding: 4px; }
+      .seg button {
+        border: 0; background: transparent; border-radius: 999px;
+        padding: 8px 18px; font-weight: 600; color: #164A7C;
+      }
+      .seg button[aria-pressed="true"] { background: #fff; color: #0D2443; box-shadow: 0 1px 4px rgba(20,33,61,.18); }
+      .toggle {
+        border: 1.5px solid #a9cfd4; background: #fff; border-radius: 999px;
+        padding: 8px 18px; font-weight: 600; color: #164A7C;
+      }
+      .toggle[aria-pressed="true"] { background: #0D2443; border-color: #0D2443; color: #fff; }
+      .controls .hint { font-size: .88rem; color: #5b7a8c; }
+
+      /* ---------- Cards ---------- */
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+      .card {
+        background: #fff; border: 1.5px solid #cfe3e8; border-radius: 20px;
+        padding: 22px; display: flex; flex-direction: column; gap: 14px;
+        transition: border-color .18s ease, box-shadow .18s ease;
+      }
+      .card.wide { grid-column: 1 / -1; }
+      .card.selected { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 28%, transparent); }
+      .card-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+      .num {
+        font-family: "Sora", sans-serif; font-weight: 800; font-size: 1.05rem;
+        background: var(--ink); color: #fff; border-radius: 10px;
+        min-width: 2.1rem; height: 2.1rem; display: inline-flex;
+        align-items: center; justify-content: center; padding: 0 .4rem;
+        align-self: center;
+      }
+      .card-head h2 { font-family: "Sora", sans-serif; font-size: 1.22rem; font-weight: 700; margin: 0; }
+      .tag {
+        margin-left: auto; font-size: .78rem; font-weight: 700; letter-spacing: .04em;
+        text-transform: uppercase; color: var(--ink);
+        background: color-mix(in srgb, var(--accent) 16%, #fff);
+        border: 1px solid color-mix(in srgb, var(--accent) 45%, #fff);
+        padding: 5px 11px; border-radius: 999px; white-space: nowrap;
+      }
+
+      /* Stage where the logo sits */
+      .stage {
+        --stage-ink: var(--ink);
+        background: #ffffff;
+        border: 1px solid #d9e9ec; border-radius: 14px;
+        min-height: 230px;
+        display: flex; align-items: center; justify-content: center;
+        padding: 30px 20px;
+        transition: background .2s ease;
+      }
+      body.dark-stage .stage { background: #0D2443; border-color: #0D2443; --stage-ink: #f2f5f9; }
+      .stage svg.mark { width: 168px; height: 168px; display: block; }
+      .card.wide .stage { min-height: 210px; }
+
+      /* SVG paint via CSS variables so dark / monochrome modes recolor */
+      .s-ink { stroke: var(--stage-ink, var(--ink)); }
+      .s-accent { stroke: var(--accent); }
+      .s-stage { stroke: #ffffff; }
+      body.dark-stage .s-stage { stroke: #0D2443; }
+      .f-ink { fill: var(--stage-ink, var(--ink)); }
+      .f-accent { fill: var(--accent); }
+      .f-stage { fill: #ffffff; }
+      body.dark-stage .f-stage { fill: #0D2443; }
+      body.mono .card { --accent: var(--ink) !important; }
+      body.mono.dark-stage .card { --accent: #f2f5f9 !important; }
+
+      /* Circular seal text (logo 5) */
+      .seal-text {
+        font-family: "Sora", sans-serif; font-weight: 700;
+        font-size: 9px; letter-spacing: 2.5px;
+      }
+
+      /* Logo 1 lockup */
+      .lockup { display: flex; align-items: center; gap: clamp(16px, 4vw, 34px); flex-wrap: wrap; justify-content: center; }
+      .lockup svg.mark { width: auto; height: 118px; }
+      .wordmark { text-align: left; }
+      .wordmark .name {
+        font-family: "Sora", sans-serif; font-weight: 800;
+        font-size: clamp(1.9rem, 6vw, 3.1rem); line-height: 1;
+        letter-spacing: .05em; color: var(--stage-ink); white-space: nowrap;
+      }
+      .wordmark .name .a { color: var(--accent); }
+      .pill {
+        display: inline-block; vertical-align: middle;
+        font-size: .34em; font-weight: 800; letter-spacing: .08em;
+        background: #36C4B6; color: #0D2443;
+        border-radius: 999px; padding: .32em .7em; margin-left: .35em;
+        transform: translateY(-.12em);
+      }
+      body.mono .pill { background: var(--stage-ink); color: #ffffff; }
+      body.mono.dark-stage .pill { color: #0D2443; }
+      .wordmark .rule { height: 4px; width: 58px; background: var(--accent); border-radius: 2px; margin: 14px 0 12px; }
+      .wordmark .sub {
+        font-size: clamp(.62rem, 2vw, .78rem); font-weight: 700;
+        letter-spacing: .3em; text-transform: uppercase;
+        color: var(--stage-ink); opacity: .72; line-height: 1.7;
+      }
+
+      /* Lockups symbole + texte (n° 2 à 5), comme les logos de conférences internationales */
+      .conf { display: flex; align-items: center; gap: 20px; max-width: 100%; }
+      .conf svg.mark { width: 104px; height: 104px; flex: 0 0 auto; }
+      .conf .divider {
+        width: 1.5px; align-self: stretch; min-height: 96px; flex: 0 0 auto;
+        background: color-mix(in srgb, var(--stage-ink) 22%, transparent);
+      }
+      .conf .txt { min-width: 0; text-align: left; }
+      .conf .acro {
+        font-family: "Sora", sans-serif; font-weight: 800;
+        font-size: clamp(1.9rem, 5vw, 2.45rem); line-height: 1;
+        letter-spacing: .07em; color: var(--stage-ink); white-space: nowrap;
+      }
+      .conf .acro .yr, .conf .acro .a { color: var(--accent); }
+      .conf .acro .yr { letter-spacing: .02em; }
+      .conf .acro.long { font-size: clamp(1.28rem, 3.6vw, 1.78rem); }
+      .conf .full {
+        margin-top: 9px; font-size: .66rem; font-weight: 700;
+        letter-spacing: .19em; text-transform: uppercase; line-height: 1.75;
+        color: var(--stage-ink); opacity: .74;
+      }
+      .conf .full.plain {
+        font-size: .94rem; font-weight: 600; letter-spacing: 0;
+        text-transform: none; line-height: 1.45; opacity: .84;
+      }
+      .conf .tagline {
+        margin-top: 9px; font-size: .92rem; font-weight: 600; font-style: italic;
+        line-height: 1.45; color: var(--stage-ink); opacity: .84;
+      }
+      .conf .place {
+        margin-top: 8px; font-size: .76rem; font-weight: 700;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+      }
+      .conf.stacked { flex-direction: column; gap: 16px; text-align: center; }
+      .conf.stacked svg.mark { width: 118px; height: 118px; }
+      .conf.stacked .txt { text-align: center; }
+      .conf .rule2 { height: 3px; width: 52px; background: var(--accent); border-radius: 2px; margin: 12px auto 0; }
+
+      /* Accent text stays readable: teal on white, turquoise on navy, ink in monochrome */
+      .wordmark .name .a, .conf .acro .yr, .conf .acro .a, .conf .place, .wordmark .place { color: #0A828A; }
+      body.dark-stage .wordmark .name .a, body.dark-stage .conf .acro .yr,
+      body.dark-stage .conf .acro .a, body.dark-stage .conf .place,
+      body.dark-stage .wordmark .place { color: #36C4B6; }
+      body.mono .wordmark .name .a, body.mono .conf .acro .yr,
+      body.mono .conf .acro .a, body.mono .conf .place,
+      body.mono .wordmark .place { color: var(--stage-ink); }
+      .wordmark .place {
+        margin-top: 9px; font-size: .76rem; font-weight: 700;
+        letter-spacing: .14em; text-transform: uppercase;
+      }
+
+      .desc { margin: 0; line-height: 1.62; color: #33506e; font-size: .98rem; }
+      .desc strong { color: #0D2443; }
+
+      /* Palette + mini previews */
+      .meta { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; margin-top: auto; }
+      .palette { display: flex; gap: 14px; flex-wrap: wrap; }
+      .swatch { display: flex; align-items: center; gap: 7px; font-size: .82rem; font-weight: 600; color: #164A7C; }
+      .swatch i { width: 20px; height: 20px; border-radius: 6px; display: block; border: 1px solid rgba(0,0,0,.12); }
+      .minis { display: flex; align-items: flex-end; gap: 16px; margin-left: auto; }
+      .mini { text-align: center; }
+      .mini .box {
+        --stage-ink: var(--ink);
+        background: #fff; border: 1px solid #d9e9ec; border-radius: 9px;
+        display: flex; align-items: center; justify-content: center; margin: 0 auto 5px;
+      }
+      .mini .box svg { display: block; }
+      .mini span { font-size: .72rem; font-weight: 600; color: #5b7a8c; }
+      .mini.mono-box .box { --accent: var(--ink); }
+
+      .choose {
+        border: 1.5px solid var(--ink); background: #fff; color: var(--ink);
+        border-radius: 999px; padding: 10px 20px; font-weight: 700; align-self: flex-start;
+      }
+      .choose:hover { background: color-mix(in srgb, var(--ink) 7%, #fff); }
+      .card.selected .choose { background: var(--ink); color: #fff; }
+
+      .note { margin: 26px 2px 0; color: #4a6a7d; line-height: 1.6; font-size: .94rem; max-width: 46rem; }
+
+      /* ---------- Choice bar ---------- */
+      .choice-bar {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+        background: #0D2443; color: #fff;
+        padding: 14px 20px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        display: none;
+      }
+      .choice-bar.show { display: block; }
+      .choice-inner {
+        max-width: 1120px; margin: 0 auto;
+        display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+      }
+      .choice-inner p { margin: 0; font-weight: 600; line-height: 1.45; flex: 1 1 240px; }
+      .choice-inner button {
+        border: 0; border-radius: 999px; padding: 10px 20px;
+        background: #fff; color: #0D2443; font-weight: 700;
+      }
+
+      @media (max-width: 760px) {
+        .grid { grid-template-columns: 1fr; }
+        .wrap { padding: 22px 14px 130px; }
+        .card { padding: 18px; }
+        .minis { margin-left: 0; }
+        .conf { gap: 14px; }
+        .conf svg.mark { width: 70px; height: 70px; }
+        .conf.stacked svg.mark { width: 104px; height: 104px; }
+        .conf .divider { display: none; }
+        .conf .acro { font-size: 1.38rem; letter-spacing: .04em; }
+        .conf .acro.long { font-size: 1.02rem; letter-spacing: .03em; }
+        .wordmark { text-align: center; }
+        .wordmark .name { font-size: 1.62rem; }
+        .wordmark .rule { margin-left: auto; margin-right: auto; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .card, .stage { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="intro">
+        <h1>Cinq propositions de logo</h1>
+        <p>Les cinq logos ont été <strong>redessinés</strong> après avoir regardé ce que font les <strong>conférences internationales</strong> : symbole géométrique abstrait et nom en capitales grasses avec l'année en avant (style NeurIPS), emblème circulaire et motifs circuit/réseau (conférences Women in Engineering), espace négatif, sceau officiel type université. Chaque proposition reprend un de ces styles, avec une idée propre à WEMA-Global.</p>
+        <p>Identité confirmée : <strong>Global Conference on Women in Engineering, Mathematics, and AI (WEMA-Global)</strong> — <em>Artificial Intelligence for Inclusion, Innovation and Empowerment</em> — le <strong>8 March 2027</strong> à l'<strong>École Supérieure de Technologie de Kénitra</strong>, Ibn Tofaïl University, Kénitra, Morocco. Palette confirmée <strong>bleu académique &amp; turquoise</strong> : bleu nuit #0D2443, bleu primaire #164A7C, accent #0A828A, turquoise #36C4B6, sur fond blanc.</p>
+      </header>
+
+      <div class="controls" aria-label="Options d'affichage">
+        <div class="seg" role="group" aria-label="Fond des logos">
+          <button type="button" id="bg-light" aria-pressed="true">Fond blanc</button>
+          <button type="button" id="bg-dark" aria-pressed="false">Fond sombre</button>
+        </div>
+        <button type="button" class="toggle" id="mono-toggle" aria-pressed="false">Monochrome</button>
+        <span class="hint">Pour vérifier le rendu sur fond sombre et en une seule couleur (impression, tampons, documents officiels).</span>
+      </div>
+
+      <div class="grid">
+
+        <!-- ============ 1 · W facettes ============ -->
+        <article class="card wide" style="--ink:#0D2443; --accent:#36C4B6" data-num="1" data-name="W facettes — WEMA-Global">
+          <div class="card-head">
+            <span class="num">1</span>
+            <h2>W facettes</h2>
+            <span class="tag">Géométrique · abstrait</span>
+          </div>
+          <div class="stage">
+            <div class="lockup" role="img" aria-label="Logo WEMA-Global : un W en facettes pliées bleu nuit et turquoise, suivi du nom WEMA-GLOBAL, de l'année 2027 et du nom complet de la conférence">
+              <svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+                <polyline points="20,26 42,98 60,44 78,98 100,26" fill="none" class="s-ink" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+                <line x1="42" y1="98" x2="60" y2="44" class="s-accent" stroke-width="16" stroke-linecap="round"/>
+                <line x1="60" y1="44" x2="78" y2="98" class="s-ink" stroke-width="16" stroke-linecap="round" opacity=".5"/>
+                <line x1="78" y1="98" x2="100" y2="26" class="s-accent" stroke-width="16" stroke-linecap="round" opacity=".65"/>
+              </svg>
+              <div class="wordmark">
+                <div class="name">WEMA<span class="a">-GLOBAL</span><span class="pill">2027</span></div>
+                <div class="rule"></div>
+                <div class="sub">Global Conference on Women in<br/>Engineering, Mathematics &amp; AI</div>
+                <div class="place">8 March 2027 · Kénitra, Morocco</div>
+              </div>
+            </div>
+          </div>
+          <p class="desc">Le style des <strong>grandes conférences IA</strong> (comme NeurIPS) : un <strong>symbole géométrique abstrait</strong>, le nom en <strong>capitales grasses</strong> et l'<strong>année mise en avant</strong> — ici en badge turquoise. Le <strong>W</strong> est plié comme un ruban en <strong>facettes</strong> bleu nuit et turquoise : les disciplines qui se replient et se connectent, avec un effet origami qui reste lisible même en très petite taille.</p>
+          <div class="meta">
+            <div class="palette">
+              <span class="swatch"><i style="background:#0D2443"></i>#0D2443</span>
+              <span class="swatch"><i style="background:#36C4B6"></i>#36C4B6</span>
+              <span class="swatch"><i style="background:#0A828A"></i>#0A828A</span>
+            </div>
+            <div class="minis">
+              <div class="mini"><div class="box" data-size="38" style="width:52px;height:52px"></div><span>petit</span></div>
+              <div class="mini"><div class="box" data-size="22" style="width:36px;height:36px"></div><span>favicon</span></div>
+              <div class="mini mono-box"><div class="box" data-size="38" style="width:52px;height:52px"></div><span>1 couleur</span></div>
+            </div>
+          </div>
+          <button type="button" class="choose">Choisir le n° 1</button>
+        </article>
+
+        <!-- ============ 2 · Arche badge ============ -->
+        <article class="card" style="--ink:#164A7C; --accent:#0A828A" data-num="2" data-name="Arche badge — WEMA-Global">
+          <div class="card-head">
+            <span class="num">2</span>
+            <h2>Arche badge</h2>
+            <span class="tag">Espace négatif · badge</span>
+          </div>
+          <div class="stage">
+            <div class="conf" role="img" aria-label="Logo : badge bleu avec une arche marocaine en espace négatif abritant une constellation, sigle WEMA-GLOBAL et nom complet de la conférence"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+              <rect x="16" y="16" width="88" height="88" rx="20" class="f-ink"/>
+              <path d="M43,90 L43,58 C43,45 52,39 60,31 C68,39 77,45 77,58 L77,90 Z" class="f-stage"/>
+              <path d="M60,40 L62,45 L67,47 L62,49 L60,54 L58,49 L53,47 L58,45 Z" class="f-accent"/>
+              <polyline points="50,80 60,66 70,80" fill="none" class="s-accent" stroke-width="3" stroke-linejoin="round"/>
+              <circle cx="50" cy="80" r="4" class="f-ink"/>
+              <circle cx="70" cy="80" r="4" class="f-ink"/>
+              <circle cx="60" cy="66" r="5" class="f-accent"/>
+              <line x1="38" y1="96" x2="82" y2="96" class="s-stage" stroke-width="4" stroke-linecap="round"/>
+            </svg><div class="divider" aria-hidden="true"></div><div class="txt"><div class="acro long">WEMA<span class="a">-GLOBAL</span></div><div class="full">Global Conference on Women in Engineering, Mathematics &amp; AI</div><div class="place">8 March 2027 · Kénitra, Morocco</div></div></div>
+          </div>
+          <p class="desc">L'<strong>espace négatif</strong>, technique favorite des logos mémorables : une <strong>arche marocaine</strong> creusée en blanc dans un <strong>badge plein</strong> — comme une icône d'application ou un emblème d'institution (style IEEE / universités). À l'intérieur, une <strong>constellation</strong> s'élève vers une étoile : la recherche, l'IA et l'élévation. Excellent en favicon, badge de participant et réseaux sociaux.</p>
+          <div class="meta">
+            <div class="palette">
+              <span class="swatch"><i style="background:#164A7C"></i>#164A7C</span>
+              <span class="swatch"><i style="background:#0A828A"></i>#0A828A</span>
+              <span class="swatch"><i style="background:#36C4B6"></i>#36C4B6</span>
+            </div>
+            <div class="minis">
+              <div class="mini"><div class="box" data-size="38" style="width:52px;height:52px"></div><span>petit</span></div>
+              <div class="mini"><div class="box" data-size="22" style="width:36px;height:36px"></div><span>favicon</span></div>
+              <div class="mini mono-box"><div class="box" data-size="38" style="width:52px;height:52px"></div><span>1 couleur</span></div>
+            </div>
+          </div>
+          <button type="button" class="choose">Choisir le n° 2</button>
+        </article>
+
+        <!-- ============ 3 · Sigma circuit ============ -->
+        <article class="card" style="--ink:#0D2443; --accent:#36C4B6" data-num="3" data-name="Sigma circuit — WEMA-Global">
+          <div class="card-head">
+            <span class="num">3</span>
+            <h2>Sigma circuit</h2>
+            <span class="tag">Circuit · tech</span>
+          </div>
+          <div class="stage">
+            <div class="conf" role="img" aria-label="Logo : sigma dessiné comme une piste de circuit imprimé avec pastilles de connexion, sigle WEMA-GLOBAL et nom complet de la conférence"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+              <polyline points="86,30 42,30 70,60 42,90 86,90" fill="none" class="s-ink" stroke-width="11" stroke-linejoin="miter"/>
+              <polyline points="86,44 60,44 76,60 60,76 86,76" fill="none" class="s-accent" stroke-width="4" stroke-linecap="round" stroke-linejoin="miter"/>
+              <circle cx="95" cy="30" r="8" class="f-stage s-accent" stroke-width="4"/>
+              <circle cx="95" cy="30" r="2.5" class="f-accent"/>
+              <circle cx="95" cy="90" r="8" class="f-stage s-accent" stroke-width="4"/>
+              <circle cx="95" cy="90" r="2.5" class="f-accent"/>
+              <circle cx="56" cy="45" r="3.2" class="f-stage"/>
+              <circle cx="56" cy="45" r="1.4" class="f-accent"/>
+              <circle cx="56" cy="75" r="3.2" class="f-stage"/>
+              <circle cx="56" cy="75" r="1.4" class="f-accent"/>
+            </svg><div class="txt"><div class="acro long">WEMA<span class="a">-GLOBAL</span></div><div class="full plain">Global Conference on Women in Engineering, Mathematics &amp; AI</div><div class="place">8 March 2027 · Kénitra, Morocco</div></div></div>
+          </div>
+          <p class="desc">Le <strong>symbole métier</strong> traité comme les conférences tech et ingénierie le font : le <strong>Σ (sigma)</strong> des mathématiques devient une <strong>piste de circuit imprimé</strong>, avec sa piste turquoise parallèle, ses <strong>pastilles de connexion</strong> et ses vias. Maths + ingénierie + IA en un seul signe, très « conference tech » et immédiatement reconnaissable.</p>
+          <div class="meta">
+            <div class="palette">
+              <span class="swatch"><i style="background:#0D2443"></i>#0D2443</span>
+              <span class="swatch"><i style="background:#36C4B6"></i>#36C4B6</span>
+              <span class="swatch"><i style="background:#0A828A"></i>#0A828A</span>
+            </div>
+            <div class="minis">
+              <div class="mini"><div class="box" data-size="38" style="width:52px;height:52px"></div><span>petit</span></div>
+              <div class="mini"><div class="box" data-size="22" style="width:36px;height:36px"></div><span>favicon</span></div>
+              <div class="mini mono-box"><div class="box" data-size="38" style="width:52px;height:52px"></div><span>1 couleur</span></div>
+            </div>
+          </div>
+          <button type="button" class="choose">Choisir le n° 3</button>
+        </article>
+
+        <!-- ============ 4 · Globe constellation ============ -->
+        <article class="card" style="--ink:#164A7C; --accent:#0A828A" data-num="4" data-name="Globe constellation — WEMA-Global">
+          <div class="card-head">
+            <span class="num">4</span>
+            <h2>Globe constellation</h2>
+            <span class="tag">Réseau · global</span>
+          </div>
+          <div class="stage">
+            <div class="conf" role="img" aria-label="Logo : globe formé de nœuds de réseau connectés avec une orbite, sigle WEMA-GLOBAL et nom complet de la conférence"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+              <path d="M84,14 Q112,20 112,46" fill="none" class="s-accent" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="112" cy="46" r="5" class="f-accent"/>
+              <circle cx="60" cy="60" r="40" fill="none" class="s-ink" stroke-width="5"/>
+              <ellipse cx="60" cy="60" rx="16" ry="40" fill="none" class="s-ink" stroke-width="3" opacity=".5"/>
+              <ellipse cx="60" cy="60" rx="30" ry="40" fill="none" class="s-ink" stroke-width="3" opacity=".28"/>
+              <line x1="20" y1="60" x2="100" y2="60" class="s-ink" stroke-width="3" opacity=".5"/>
+              <line x1="27" y1="38" x2="93" y2="38" class="s-ink" stroke-width="3" opacity=".28"/>
+              <line x1="27" y1="82" x2="93" y2="82" class="s-ink" stroke-width="3" opacity=".28"/>
+              <line x1="60" y1="60" x2="88" y2="32" class="s-accent" stroke-width="2.5"/>
+              <line x1="60" y1="60" x2="32" y2="88" class="s-accent" stroke-width="2.5"/>
+              <circle cx="60" cy="20" r="5.5" class="f-accent"/>
+              <circle cx="100" cy="60" r="5" class="f-ink"/>
+              <circle cx="60" cy="100" r="5.5" class="f-accent"/>
+              <circle cx="20" cy="60" r="5" class="f-ink"/>
+              <circle cx="88" cy="32" r="4.5" class="f-ink"/>
+              <circle cx="32" cy="88" r="4.5" class="f-ink"/>
+              <circle cx="60" cy="60" r="6.5" class="f-accent"/>
+            </svg><div class="txt"><div class="acro long">WEMA<span class="a">-</span>GLOBAL</div><div class="full">Global Conference on Women in Engineering, Mathematics &amp; AI</div><div class="place">Kénitra, Morocco — 8 March 2027</div></div></div>
+          </div>
+          <p class="desc">Le style des <strong>sommets internationaux et conférences data</strong> : un <strong>globe</strong> dont les méridiens portent des <strong>nœuds de réseau</strong> connectés au centre, avec une <strong>orbite</strong> qui s'échappe — la dimension <strong>globale</strong> de la conférence et les données qui circulent entre chercheuses et chercheurs du monde entier.</p>
+          <div class="meta">
+            <div class="palette">
+              <span class="swatch"><i style="background:#164A7C"></i>#164A7C</span>
+              <span class="swatch"><i style="background:#0A828A"></i>#0A828A</span>
+              <span class="swatch"><i style="background:#36C4B6"></i>#36C4B6</span>
+            </div>
+            <div class="minis">
+              <div class="mini"><div class="box" data-size="38" style="width:52px;height:52px"></div><span>petit</span></div>
+              <div class="mini"><div class="box" data-size="22" style="width:36px;height:36px"></div><span>favicon</span></div>
+              <div class="mini mono-box"><div class="box" data-size="38" style="width:52px;height:52px"></div><span>1 couleur</span></div>
+            </div>
+          </div>
+          <button type="button" class="choose">Choisir le n° 4</button>
+        </article>
+
+        <!-- ============ 5 · Sceau zellige ============ -->
+        <article class="card" style="--ink:#0D2443; --accent:#36C4B6" data-num="5" data-name="Sceau zellige — WEMA-Global">
+          <div class="card-head">
+            <span class="num">5</span>
+            <h2>Sceau zellige</h2>
+            <span class="tag">Sceau · officiel</span>
+          </div>
+          <div class="stage">
+            <div class="conf stacked" role="img" aria-label="Logo : sceau circulaire avec étoile zellige à huit branches et texte en anneau, au-dessus du sigle WEMA-GLOBAL"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true">
+              <defs>
+                <path id="seal-top" d="M13,60 A47,47 0 0 1 107,60" fill="none"/>
+                <path id="seal-bottom" d="M5,60 A55,55 0 0 0 115,60" fill="none"/>
+              </defs>
+              <circle cx="60" cy="60" r="57" fill="none" class="s-ink" stroke-width="2.5"/>
+              <circle cx="60" cy="60" r="38" fill="none" class="s-accent" stroke-width="1.5"/>
+              <text class="seal-text f-ink"><textPath href="#seal-top" startOffset="50%" text-anchor="middle" textLength="146" lengthAdjust="spacingAndGlyphs">WOMEN IN ENGINEERING</textPath></text>
+              <text class="seal-text f-ink"><textPath href="#seal-bottom" startOffset="50%" text-anchor="middle" textLength="128" lengthAdjust="spacingAndGlyphs">MATHEMATICS &amp; AI</textPath></text>
+              <circle cx="9" cy="60" r="2.5" class="f-accent"/>
+              <circle cx="111" cy="60" r="2.5" class="f-accent"/>
+              <polygon points="90,60 75.2,66.3 81.2,81.2 66.3,75.2 60,90 53.7,75.2 38.8,81.2 44.8,66.3 30,60 44.8,53.7 38.8,38.8 53.7,44.8 60,30 66.3,44.8 81.2,38.8 75.2,53.7" class="f-ink"/>
+              <circle cx="60" cy="60" r="10" class="f-stage"/>
+              <circle cx="60" cy="60" r="4.5" class="f-accent"/>
+            </svg><div class="txt"><div class="acro long">WEMA<span class="a">-GLOBAL</span></div><div class="rule2"></div><div class="tagline">Artificial Intelligence for Inclusion, Innovation and Empowerment</div><div class="place">8 March 2027 · EST Kénitra, Morocco</div></div></div>
+          </div>
+          <p class="desc">Le <strong>sceau circulaire</strong> des universités et institutions : le nom des disciplines court en <strong>anneau</strong> autour d'une <strong>étoile zellige à huit branches</strong> pleine — géométrie mathématique et patrimoine marocain — avec un nœud central. Le plus <strong>officiel</strong> des cinq : certificats, documents, tampon, page de garde des actes.</p>
+          <div class="meta">
+            <div class="palette">
+              <span class="swatch"><i style="background:#0D2443"></i>#0D2443</span>
+              <span class="swatch"><i style="background:#36C4B6"></i>#36C4B6</span>
+              <span class="swatch"><i style="background:#0A828A"></i>#0A828A</span>
+            </div>
+            <div class="minis">
+              <div class="mini"><div class="box" data-size="38" style="width:52px;height:52px"></div><span>petit</span></div>
+              <div class="mini"><div class="box" data-size="22" style="width:36px;height:36px"></div><span>favicon</span></div>
+              <div class="mini mono-box"><div class="box" data-size="38" style="width:52px;height:52px"></div><span>1 couleur</span></div>
+            </div>
+          </div>
+          <button type="button" class="choose">Choisir le n° 5</button>
+        </article>
+      </div>
+
+      <p class="note">Les cinq logos reprennent les styles des conférences internationales — géométrique abstrait, espace négatif, circuit, réseau global, sceau officiel — avec le nom confirmé WEMA-Global et la palette bleu académique &amp; turquoise du site. Chaque proposition est montrée en grand avec son texte ; les miniatures montrent le symbole seul, en petite taille (comme dans l'en-tête du site), en taille favicon et en une seule couleur. Cliquez sur « Choisir » pour indiquer votre préférence — il suffit ensuite de communiquer le numéro.</p>
+    </main>
+
+    <div class="choice-bar" id="choice-bar" role="status">
+      <div class="choice-inner">
+        <p id="choice-text"></p>
+        <button type="button" id="copy-choice">Copier le choix</button>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var body = document.body;
+        var bgLight = document.getElementById('bg-light');
+        var bgDark = document.getElementById('bg-dark');
+        function setBg(dark) {
+          body.classList.toggle('dark-stage', dark);
+          bgLight.setAttribute('aria-pressed', String(!dark));
+          bgDark.setAttribute('aria-pressed', String(dark));
+        }
+        bgLight.addEventListener('click', function () { setBg(false); });
+        bgDark.addEventListener('click', function () { setBg(true); });
+
+        var mono = document.getElementById('mono-toggle');
+        mono.addEventListener('click', function () {
+          var on = body.classList.toggle('mono');
+          mono.setAttribute('aria-pressed', String(on));
+        });
+
+        /* Mini previews: clone each card's symbol so they always match the big logo */
+        var uid = 0;
+        document.querySelectorAll('.card').forEach(function (card) {
+          var mark = card.querySelector('.stage svg.mark');
+          if (!mark) return;
+          card.querySelectorAll('.mini .box').forEach(function (box) {
+            uid += 1;
+            var clone = mark.cloneNode(true);
+            clone.removeAttribute('class');
+            var size = box.getAttribute('data-size') || '38';
+            clone.setAttribute('width', size);
+            clone.setAttribute('height', size);
+            clone.querySelectorAll('[id]').forEach(function (el) {
+              var oldId = el.id;
+              el.id = oldId + '-' + uid;
+              clone.querySelectorAll('[href="#' + oldId + '"]').forEach(function (ref) {
+                ref.setAttribute('href', '#' + el.id);
+              });
+            });
+            box.appendChild(clone);
+          });
+        });
+
+        var bar = document.getElementById('choice-bar');
+        var text = document.getElementById('choice-text');
+        var copyBtn = document.getElementById('copy-choice');
+        var choiceMsg = '';
+
+        document.querySelectorAll('.card').forEach(function (card) {
+          var btn = card.querySelector('.choose');
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.card.selected').forEach(function (c) {
+              c.classList.remove('selected');
+              c.querySelector('.choose').textContent = 'Choisir le n° ' + c.getAttribute('data-num');
+            });
+            card.classList.add('selected');
+            btn.textContent = 'Choix retenu : n° ' + card.getAttribute('data-num');
+            choiceMsg = 'Je choisis le logo n° ' + card.getAttribute('data-num') +
+              ' — ' + card.getAttribute('data-name') + '.';
+            text.textContent = 'Votre choix : logo n° ' + card.getAttribute('data-num') +
+              ' — ' + card.getAttribute('data-name') + '.';
+            copyBtn.textContent = 'Copier le choix';
+            bar.classList.add('show');
+          });
+        });
+
+        copyBtn.addEventListener('click', function () {
+          function done() { copyBtn.textContent = 'Copié ✓'; }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(choiceMsg).then(done, function () {
+              copyBtn.textContent = choiceMsg;
+            });
+          } else {
+            var ta = document.createElement('textarea');
+            ta.value = choiceMsg;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); done(); }
+            catch (e) { copyBtn.textContent = choiceMsg; }
+            document.body.removeChild(ta);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
