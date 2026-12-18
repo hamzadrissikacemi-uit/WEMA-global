@@ -125,7 +125,7 @@
           registration: {
             tag: "Participation",
             title: "Registration",
-            body: "Early Bird registration fees are now published (deadline 9 April 2027); regular registration closes on 26 April 2027, with regular fees to be announced. Around 135 participants are expected on 6–7 May 2027 at EST Kénitra.",
+            body: "Early Bird registration fees are now published (deadline 9 April 2027); regular registration closes on 26 April 2027, with regular fees to be announced. Around 135 participants are expected on 6 May 2027 at EST Kénitra.",
             items: [
               "58 faculty members and researchers expected",
               "52 PhD candidates expected",
