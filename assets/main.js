@@ -26,8 +26,8 @@
         window.addEventListener("scroll", onScroll, { passive: true });
         onScroll();
 
-        /* ---------- Countdown to 8 March 2027, 08:30 ---------- */
-        var target = new Date(2027, 2, 8, 8, 30, 0).getTime();
+        /* ---------- Countdown to 6 May 2027, 08:30 ---------- */
+        var target = new Date(2027, 4, 6, 8, 30, 0).getTime();
         var el = {
           d: document.getElementById("cdDays"), h: document.getElementById("cdHours"),
           m: document.getElementById("cdMins"), s: document.getElementById("cdSecs")
@@ -103,12 +103,12 @@
           submission: {
             tag: "Call for Papers",
             title: "Paper Submission",
-            body: "The online submission platform will open together with the official call for papers. Authors will be informed in advance of the submission rules, formatting requirements, publication fees (if any), copyright terms and review procedures.",
+            body: "The call for papers opens on 11 January 2027. Authors submit full papers only. The submission platform, formatting requirements, publication fees (if any), copyright terms and review procedures will be communicated by the Organizing Committee.",
             items: [
               "Original research papers within the eight topics of interest",
               "Documented peer review by the scientific committee and external reviewers",
-              "Submission deadline: to be announced",
-              "Notification and camera-ready deadlines: to be announced"
+              "Full paper submission deadline: 22 February 2027",
+              "Notification: 22 March 2027 — camera-ready: 5 April 2027"
             ]
           },
           keynotes: {
@@ -125,11 +125,11 @@
           registration: {
             tag: "Participation",
             title: "Registration",
-            body: "Registration details will be announced by the organising committee once the date, venue and hybrid/onsite format are confirmed. Around 135 participants are expected.",
+            body: "Early Bird registration fees are now published (deadline 9 April 2027); regular registration closes on 26 April 2027, with regular fees to be announced. Around 135 participants are expected on 6–7 May 2027 at EST Kénitra.",
             items: [
               "58 faculty members and researchers expected",
               "52 PhD candidates expected",
-              "Registration fees: to be announced"
+              "Early Bird fees: from 1500 MAD / 150 $ (Moroccan students)"
             ]
           },
           publication: {
